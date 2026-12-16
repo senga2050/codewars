@@ -83,5 +83,90 @@ If a = [1, 2, 2, 2, 3] and b = [2], the result should be [1, 3].
   return result;
 }
  console.log(arrayDiff([1, 2, 2, 2, 3], [2]));
+ console.log('next kata: \n\n');
                
          
+
+
+                                     // 7 kyu You're a square!
+/*
+Description:
+A square of squares
+You like building blocks. You especially like building blocks that are squares. And what you even like more, is to arrange them into a square of square building blocks!
+
+However, sometimes, you can't arrange them into a square. Instead, you end up with an ordinary rectangle! Those blasted things! If you just had a way to know, whether you're currently working in vain… Wait! That's it! You just have to check if your number of building blocks is a perfect square.
+
+Task
+Given an integral number, determine if it's a square number:
+
+In mathematics, a square number or perfect square is an integer that is the square of an integer; in other words, it is the product of some integer with itself.
+
+The tests will always use some integral number, so don't worry about that in dynamic typed languages.
+
+Examples
+-1  =>  false
+ 0  =>  true
+ 3  =>  false
+ 4  =>  true
+25  =>  true
+26  =>  false
+
+*/
+let isSquare = function(n){
+  return Number.isInteger(Math.sqrt(n))? true: false;
+};
+console.log(isSquare(-4));
+console.log(isSquare(4));
+ console.log('next kata: \n\n');
+
+                                                  
+                                                     // 7 kyu String ends with?
+
+/*
+Description:
+Complete the solution so that it returns true if the first argument(string) passed in ends with the 2nd argument (also a string).
+
+Examples:
+
+Inputs: "abc", "bc"
+Output: true
+
+Inputs: "abc", "d"
+Output: false
+*/
+
+function solution(str, ending){
+  if(ending.length ===0) return true;
+  let lastPart= ending.length;
+  
+  return str.slice(-lastPart) === ending? true: false;
+}
+console.log(solution("apple", "ple"));
+ console.log('next kata: \n\n');
+
+
+
+
+                                                   // 7 kyu Shortest Word
+/*
+Description:
+Simple, given a string of words, return the length of the shortest word(s).
+
+String will never be empty and you do not need to account for different data types.
+
+*/
+
+function findShort(s) {
+  const words = s.split(" "); // Converting string into an array of words
+  let shortest = words[0].length;
+
+  for (const word of words) {
+    if (word.length < shortest) {
+      shortest = word.length; // Updating shortest when a smaller word is found from the array
+    }
+  }
+
+  return shortest;
+}
+
+console.log(findShort("Teacher Kamali likes too much milk"));
