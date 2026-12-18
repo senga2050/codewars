@@ -227,3 +227,42 @@ function duplicateCount(text){
 
 
 console.log(duplicateCount("weRt131E"));
+console.log('next kata: \n\n');
+
+                                                   // 6 kyu Find the unique number
+/*
+escription:
+There is an array with some numbers. All numbers are equal except for one. Try to find it!
+
+findUniq([ 1, 1, 1, 2, 1, 1 ]) === 2
+findUniq([ 0, 0, 0.55, 0, 0 ]) === 0.55
+It’s guaranteed that array contains at least 3 numbers.
+*/
+
+function findUniq(arr) {
+ return arr.filter(n=> arr.indexOf(n) === arr.lastIndexOf(n))[0];
+}
+console.log(findUniq([ 0, 0, 0.55, 0, 0 ]));
+console.log('next kata: \n\n');
+
+
+                                                    // 6 kyu Split Strings
+
+/*
+Description:
+Complete the solution so that it splits the string into strings of two characters in a list/array (depending on the language you use). If the string contains an odd number of characters then it should replace the missing second character of the final pair with an underscore ('_').
+
+Examples:
+
+* 'abc' =>  ['ab', 'c_']
+* 'abcdef' => ['ab', 'cd', 'ef']
+*/
+function solution(str){
+   let result= [];
+  for (let i=0; i<str.length; i+=2){
+    let twos= str[i] + (str[i+1] || "_");
+    result.push(twos)
+  }
+  return result;
+}
+console.log(solution("abcdefg"));
